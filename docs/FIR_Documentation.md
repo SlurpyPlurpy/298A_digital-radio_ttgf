@@ -24,13 +24,13 @@ $$
 f_{\mathrm{null}}=\frac{f_s}{11}=\frac{1\,000\,000\ \mathrm{Hz}}{11}\approx 90.91\ \mathrm{kHz}
 $$
 
-which falls close to the image center. Through preliminary MATLAB tests, it was determined that the two-stage sum produced a worst-case rejection of 46.23 dB over the image band. See [FIR Candidate Tests](https://app.notion.com/p/FIR-Documentation-Draft-4230281abc4580dab7d4c314dbd2665e?pvs=21) below for more information on those tests.
+which falls close to the image center. Through preliminary MATLAB tests, it was determined that the two-stage sum produced a worst-case rejection of 46.23 dB over the image band. See [FIR Candidate Tests](#fir-candidate-test) below for more information on those tests.
 
 #### Fixed-point Precision and Storage Reductions
 
 The final design discards 5 low bits before stage 1 and 4 low bits before stage 2. This saves a total of 168 bits across both stages, between the history bits and accumulators. The trade-off is a loss of audio quality and a reduction in gain:
 
-- See [MATLAB Testing](https://app.notion.com/p/FIR-Documentation-Draft-4230281abc4580dab7d4c314dbd2665e?pvs=21) for an analysis of the recovered waveform fidelity.
+- See [MATLAB Testing](#recovered-waveform-fidelity-of-the-final-fir-implementation) for an analysis of the recovered waveform fidelity.
 - Ignoring quantization, the shifts reduce the raw amplitude gain by a factor of $2^{5+4}=512$ relative to the unshifted cascade. Each moving sum has a DC gain of 11, giving a nominal overall DC gain of $121/512 \approx 0.2363$.
 
 ---
