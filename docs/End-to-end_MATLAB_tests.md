@@ -63,6 +63,10 @@ Receiver audio response at 75% AM:
     - from 25–40 Hz, gain stays near −19.6 dB even as frequency changes.
     - THD is also high there, around 39–46%.
     - Both results suggest that rounding and the PWM’s discrete duty levels have a large effect when the recovered tone is small. The recovered DC offset, around −0.08 normalized units, is also large compared with the recovered 25–50 Hz tone.
+- Phase shift changes significantly with frequency:
+    - The DC removal stage causes low frequencies to lead the original signal. This is to be expected, as the DC removal step is essentially a high-pass filter; this produces a phase lead close to 90 degrees near 0, with that lead shrinking as frequency increases.
+    - The FIR and PWM timing causes higher-frequencies to lag the original signal. The FIR and PWM add a fixed timing delay, which causes larger phase lag at higher frequencies.
+- Group delay is much larger at lower frequencies, which is likely due to the DC removal stage's strong influence around the bass cutoff.
 - THD generally decreases at higher frequencies:
     - it is about 5.9% at 300 Hz and is mostly below 1.5% above roughly 750 Hz.
 - The limiter reports no clipping for this test, meaning the audio stayed within the limiter’s range at 75% modulation depth and a 70-count carrier level.
