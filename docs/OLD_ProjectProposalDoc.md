@@ -8,7 +8,7 @@ Through the use of a numerically controlled oscillator (NCO), a digital mixer, a
 
 ### 2. System Diagram
 
-![proposal-system-diagram.png](img/proposal-system-diagram.png)
+![proposal-system-diagram.png](img/OLD_proposal-system-diagram.png)
 
 ### 3. I/O Pin Assignments
 
