@@ -12,7 +12,7 @@ This document describes the filter’s parameters, how the filter was implemente
 
 ![FIR_BlockDiagram.png](img/FIR_BlockDiagram.png)
 
-The multiplier input is 16 bits wide and the NCO reference ranges from -124 to +124, so the resulting product fits in 15 signed bits. For each valid sample, it subtracts the oldest value from the running sum and adds the newest. Both stages operate at a sample rate of 1 MS/s.
+The multiplier output is 16 bits wide and the NCO reference ranges from -124 to +124, so the resulting product fits in 15 signed bits. For each valid sample, it subtracts the oldest value from the running sum and adds the newest. Both stages operate at a sample rate of 1 MS/s.
 
 #### **Filtering:**
 
