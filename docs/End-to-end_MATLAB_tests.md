@@ -25,25 +25,23 @@ The script simulates the ADC input, local oscillator and mixer, FIR filter, DC r
 
 ```
 Receiver audio response at 75% AM:
-    Tone_Hz    RecoveredGain_dB    Phase_deg    PhaseEquivalentTimeShift_ms    GroupDelay_ms    InBandTHD_pct    LimiterClip_pct    RecoveredDC
-    _______    ________________    _________    ___________________________    _____________    _____________    _______________    ___________
+    Tone_Hz    RecoveredGain_dB    Phase_deg    GroupDelay_ms    InBandTHD_pct    LimiterClip_pct    RecoveredDC
+    _______    ________________    _________    _____________    _____________    _______________    ___________
 
-       25           -19.621          85.545                 -9.505                0.63496          45.709               0             -0.08261 
-       50           -18.378          79.831                 -4.435                0.53902          45.826               0            -0.081889 
-      100            -10.94          70.992                 -1.972                0.45744          17.816               0            -0.082476 
-      200           -5.1143          55.129               -0.76568                0.39354          9.5762               0            -0.083088 
-      300           -3.0607          42.657               -0.39497                0.26534           5.858               0            -0.084566 
-      500           -1.3784          26.472               -0.14707                0.14513          3.3448               0            -0.080879 
-     1000          -0.44361          6.0843              -0.016901               0.073371          1.7516               0            -0.081035 
-     2000          -0.28305         -13.149               0.018262               0.045835          0.5767               0            -0.080552 
-     3000          -0.26766         -26.917               0.024923               0.035929             NaN               0            -0.084109 
-     5000           -0.3245         -51.952               0.028862                0.03477             NaN               0            -0.068952
+       25           -19.621          85.545        0.63496          45.709               0             -0.08261 
+       50           -18.378          79.831        0.53902          45.826               0            -0.081889 
+      100            -10.94          70.992        0.45744          17.816               0            -0.082476 
+      200           -5.1143          55.129        0.39354          9.5762               0            -0.083088 
+      300           -3.0607          42.657        0.26534           5.858               0            -0.084566 
+      500           -1.3784          26.472        0.14513          3.3448               0            -0.080879 
+     1000          -0.44361          6.0843       0.073371          1.7516               0            -0.081035 
+     2000          -0.28305         -13.149       0.045835          0.5767               0            -0.080552 
+     3000          -0.26766         -26.917       0.035929             NaN               0            -0.084109 
+     5000           -0.3245         -51.952        0.03477             NaN               0            -0.068952
 ```
 
 - **`RecoveredGain_dB`:** recovered tone level relative to the input.
 - **`Phase_deg`:** phase shift relative to the input.
-- **`PhaseEquivalentTimeShift_ms`:** equivalent time shift of the phase shift at that tone frequency.
-    - A negative value indicates a phase lead, not negative physical delay.
 - **`GroupDelay_ms`:** estimated change in timing across frequencies.
 - **`InBandTHD_pct`:** harmonic distortion as a percentage, representing how strong the harmonics are relative to the main tone.
     - e.g. 5% means the harmonics together have an RMS level equal to 5% of the main tone’s RMS level
@@ -77,7 +75,7 @@ Overall, the simulated receiver passes mid-to-high-frequency tones with little l
 
 ## Audio Test
 
-**Summary: t**he purpose of this test verify how the complete receiver (simulated in MATLAB) recovers a short WAV recording after mixing, filtering, DC removal, scaling, limiting, and PWM encoding. 
+**Summary: the purpose of this test verify how the complete receiver (simulated in MATLAB) recovers a short WAV recording after mixing, filtering, DC removal, scaling, limiting, and PWM encoding. 
 
 The WAV recording is converted to mono before being inputted through the simulated radio. The script also saves that mono signal as a reference, alongside the recovered audio, so that a fair comparison can be made between the two.
 
@@ -98,9 +96,9 @@ The original recording is titled `BuddyHollySample_mono_reference.wav` and the r
 ```matlab
 WAV RMS error: 69.55% full recording, 60.82% in 20 Hz to 5 kHz.
 An  (NaN) percentage means the reference has zero energy.
-Saved /MATLAB Drive/BuddyHollySample_recovered.wav (file amplitude divisor 1.1707).
+Saved /MATLAB Drive/BuddyHollySample_mono_recovered.wav (file amplitude divisor 1.1707).
 Saved mono reference: /MATLAB Drive/BuddyHollySample_mono_reference.wav
-Saved recovered audio: /MATLAB Drive/BuddyHollySample_recovered.wav
+Saved recovered audio: /MATLAB Drive/BuddyHollySample_mono_recovered.wav
 Shared playback amplitude divisor: 1.1707
 ```
 
